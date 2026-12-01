@@ -1,0 +1,10 @@
+dataset,record_id,issue
+students,S1002,Duplicate student ID
+students,S1002,Duplicate student ID
+students,S1003,Missing email
+students,S1004,Invalid email format
+students,S1006,CGPA outside valid 0.00 to 4.00 range
+enrolments,E001,Duplicate student-course enrolment
+enrolments,E006,Duplicate student-course enrolment
+enrolments,E007,Student ID not found
+enrolments,E008,Course ID not found

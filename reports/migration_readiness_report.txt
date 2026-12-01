@@ -1,0 +1,20 @@
+UNIDATA GUARDIAN - MIGRATION READINESS REPORT
+============================================
+
+Migration status: NOT READY
+Data quality issues detected: 9
+
+STAGING RECORD COUNTS
+--------------------
+staging_students: 7
+staging_courses: 4
+staging_enrolments: 8
+
+ISSUES BY DATASET
+-----------------
+enrolments: 4 issue(s)
+students: 5 issue(s)
+
+ASSESSMENT
+----------
+The data is not ready for migration. Resolve the reported data quality issues and rerun the validation process before migration.

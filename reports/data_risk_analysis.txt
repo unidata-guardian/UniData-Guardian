@@ -1,0 +1,41 @@
+============================================================
+       UNIDATA GUARDIAN - DATA RISK ANALYSIS
+============================================================
+
+OVERALL DATA RISK SUMMARY
+------------------------------------------------------------
+Total source records: 19
+Total issue entries: 9
+Issue-row rate: 47.37%
+High-priority share: 77.78%
+Overall risk level: HIGH
+
+PRIORITY DISTRIBUTION
+------------------------------------------------------------
+High priority: 7
+Medium priority: 2
+Review priority: 0
+
+DATASET RISK BREAKDOWN
+------------------------------------------------------------
+Students: 5 issue entries / 7 records (71.43% issue-row rate)
+Courses: 0 issue entries / 4 records (0.00% issue-row rate)
+Enrolments: 4 issue entries / 8 records (50.00% issue-row rate)
+
+RISK ASSESSMENT RULE
+------------------------------------------------------------
+HIGH: At least one high-priority issue exists.
+MEDIUM: No high-priority issues, but medium-priority issues exist.
+REVIEW REQUIRED: Only review-priority issues exist.
+LOW: No issues requiring attention are reported.
+
+ASSESSMENT NOTES
+------------------------------------------------------------
+The issue-row rate compares issue entries with source record counts.
+It does not represent the percentage of unique affected records.
+Duplicate issue entries may relate to the same underlying record.
+Risk classification follows the priorities in the remediation report.
+This assessment supports migration decisions but does not perform
+data correction or an actual migration.
+
+============================================================

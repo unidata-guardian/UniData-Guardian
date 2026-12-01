@@ -1,0 +1,264 @@
+# UNIDATA GUARDIAN
+## University Academic Data Quality and Migration Readiness System
+
+==============================================================
+
+## 1. PURPOSE
+
+UniData Guardian is a Python-based prototype designed to assess the quality and migration readiness of university academic data.
+
+The system profiles academic datasets, identifies data-quality issues, generates remediation recommendations, loads source records into SQLite staging tables, verifies database records, assesses migration readiness, generates a data-quality dashboard and performs data risk analysis.
+
+The prototype supports data governance and migration planning by providing structured validation results, risk assessments and recommendations.
+
+It does not automatically correct source records or perform a production migration.
+
+## 2. SYSTEM REQUIREMENTS
+
+- Windows operating system
+- Python 3
+- pandas Python library
+- SQLite database support (included with Python)
+
+Run Python commands using `py` in Windows Command Prompt.
+
+## 3. PROJECT INPUT DATA
+
+The data folder contains:
+
+- students.csv
+- courses.csv
+- enrolments.csv
+
+The sample datasets contain:
+
+- 7 student records
+- 4 course records
+- 8 enrolment records
+
+The sample data intentionally includes data-quality issues, including duplicate student IDs, missing and invalid email addresses, invalid CGPA values, duplicate enrolments, and invalid student and course references.
+
+These issues are included to test the validation and analytical capabilities of the prototype.
+
+## 4. RUNNING THE SYSTEM
+
+Open Command Prompt and change to the project folder:
+
+`cd /d D:\UniData_Guardian`
+
+Run the complete pipeline:
+
+`py src\run_pipeline.py`
+
+The pipeline executes eight components in the following order:
+
+### 1. Data Profiling
+
+Examines dataset structure, record counts, columns, missing values and duplicate key values.
+
+Implementation: `src/data_profiling.py`
+
+### 2. Data Quality Validation
+
+Detects data-quality issues in the student, course and enrolment datasets using predefined validation rules.
+
+Implementation: `src/data_quality.py`
+
+### 3. Remediation Recommendations
+
+Assigns issue priorities, responsible teams and recommended actions for identified quality problems.
+
+Implementation: `src/remediation_report.py`
+
+### 4. SQLite Database Loading
+
+Loads the original source datasets into SQLite staging tables.
+
+Implementation: `src/database_loader.py`
+
+### 5. Database Verification
+
+Checks that the staging tables exist and contain the expected number of records.
+
+Implementation: `src/verify_database.py`
+
+### 6. Migration Readiness Assessment
+
+Evaluates data-quality results and staging record counts to report whether the datasets are ready for potential migration.
+
+Implementation: `src/migration_readiness.py`
+
+### 7. Data Quality Dashboard
+
+Displays overall records, quality issues, priority levels, dataset-wise statistics and migration status.
+
+Implementation: `src/data_quality_dashboard.py`
+
+### 8. Data Risk Analysis
+
+Analyses issue entries, calculates issue-row rates, evaluates priority distribution and assigns an overall risk classification using predefined rules.
+
+Implementation: `src/data_risk_analysis.py`
+
+The pipeline stops if a component fails, allowing execution errors to be identified rather than reporting a successful completion incorrectly.
+
+## 5. GENERATED OUTPUTS
+
+The reports folder contains:
+
+- `data_profiling_report.txt`
+
+  Summarises dataset record counts, columns, missing values and duplicate key values.
+
+- `data_quality_report.csv`
+
+  Lists detected data-quality issues and their record IDs.
+
+- `remediation_report.csv`
+
+  Provides recommended actions, priority levels and responsible teams for detected issues.
+
+- `migration_readiness_report.txt`
+
+  Reports migration readiness, staging record counts and issues by dataset.
+
+- `data_quality_dashboard.txt`
+
+  Provides a consolidated summary of system results, including total records, issue priorities, dataset-wise issue counts and migration status.
+
+- `data_risk_analysis.txt`
+
+  Provides an overall risk summary, issue-row rate, high-priority share, priority distribution, dataset-wise issue statistics and risk classification.
+
+The project also creates:
+
+`unidata_guardian.db`
+
+A SQLite database containing the following staging tables:
+
+- staging_students
+- staging_courses
+- staging_enrolments
+
+All original source records are loaded into staging tables, including records with identified quality issues. The staging process does not mean that those records have passed validation.
+
+## 6. CURRENT SAMPLE RESULTS
+
+For the current synthetic datasets, the system reports:
+
+### Database Records
+
+- Students: 7
+- Courses: 4
+- Enrolments: 8
+- Total staging records: 19
+
+### Data Quality Results
+
+- Total detected issue entries: 9
+- Student-related issue entries: 5
+- Enrolment-related issue entries: 4
+- Course-related issue entries: 0
+
+### Remediation Priorities
+
+- High priority: 7
+- Medium priority: 2
+- Review priority: 0
+
+### Database Verification
+
+- All three staging tables verified successfully.
+- Expected record counts were confirmed.
+
+### Migration Assessment
+
+- Migration status: NOT READY
+
+The NOT READY status is expected because the sample data contains unresolved quality issues. The system recommends resolving these issues before considering migration.
+
+### Data Risk Analysis
+
+- Total source records: 19
+- Total issue entries: 9
+- Overall issue-row rate: 47.37%
+- High-priority share: 77.78%
+- Overall risk level: HIGH
+- Student issue-row rate: 71.43%
+- Course issue-row rate: 0.00%
+- Enrolment issue-row rate: 50.00%
+
+The issue-row rate represents the number of issue entries compared with the number of source records. It does not represent the percentage of unique affected records because multiple issue entries may relate to the same record.
+
+The HIGH risk classification is based on the presence of at least one high-priority issue in the remediation report.
+
+## 7. RUNNING AUTOMATED TESTS
+
+Run the complete automated test suite using:
+
+`py -m unittest discover -s tests -v`
+
+The current test suite contains 43 automated tests.
+
+Latest test execution:
+
+- Tests run: 43
+- Successful tests: 43
+- Failed tests: 0
+- Result: OK
+
+The tests cover:
+
+- Data profiling
+- Data-quality validation
+- Database loading
+- Database verification
+- Migration-readiness assessment
+- Remediation recommendations
+- Data-quality dashboard
+- Data risk analysis
+- Complete pipeline execution
+
+The risk analysis tests verify different risk classifications, issue-row rate calculations, priority distribution and report generation.
+
+The pipeline test verifies that the dashboard and risk analysis components execute and generate their reports successfully.
+
+## 8. LIMITATIONS
+
+UniData Guardian is an academic prototype that uses synthetic university datasets.
+
+The current implementation:
+
+- Does not connect to a live university information system.
+- Does not automatically repair source records.
+- Does not perform an actual production data migration.
+- Uses predefined validation rules and remediation priorities.
+- Uses rule-based risk classification rather than a trained AI or machine-learning model.
+- Uses SQLite staging tables for prototype-level local storage.
+- Does not currently deploy its services or database to a cloud environment.
+
+AI-based anomaly detection, cloud deployment, advanced analytics and integration with university information systems are possible future enhancements, not implemented capabilities.
+
+Recommended actions should be reviewed and approved by an authorised data owner before source records are changed.
+
+Migration readiness and risk classifications are based on the validation rules, priority assignments and synthetic data implemented in this prototype.
+
+## 9. PROJECT EXECUTION SUMMARY
+
+UniData Guardian demonstrates an integrated workflow for academic data profiling, quality validation, remediation planning, database staging, verification, migration assessment, dashboard reporting and data risk analysis.
+
+The prototype combines Python, Pandas, CSV datasets, SQLite and automated unit testing.
+
+The complete pipeline can be executed using one command:
+
+`py src\run_pipeline.py`
+
+The automated test suite can be executed using:
+
+`py -m unittest discover -s tests -v`
+
+The latest recorded test execution completed successfully with 43 passing tests and no failures.
+
+==============================================================
+END OF USER GUIDE
+==============================================================

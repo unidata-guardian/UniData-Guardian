@@ -1,0 +1,37 @@
+==========================================================
+          UNIDATA GUARDIAN - DATA QUALITY DASHBOARD
+==========================================================
+
+OVERALL SYSTEM SUMMARY
+----------------------------------------------------------
+Total records in staging database : 19
+Total data quality issues         : 9
+High priority issues              : 7
+Medium priority issues            : 2
+Other priority issues             : 0
+
+DATASET RECORD SUMMARY
+----------------------------------------------------------
+Students            : 7 records
+Courses             : 4 records
+Enrolments          : 8 records
+
+DATA QUALITY ISSUES BY DATASET
+----------------------------------------------------------
+Students            : 5 issues
+Courses             : 0 issues
+Enrolments          : 4 issues
+
+MIGRATION READINESS
+----------------------------------------------------------
+Migration status: NOT READY
+
+DASHBOARD NOTES
+----------------------------------------------------------
+This dashboard summarises the current data quality results.
+High priority issues require attention before migration.
+The dashboard does not modify or clean the original datasets.
+
+==========================================================
+                 END OF DASHBOARD
+==========================================================

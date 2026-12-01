@@ -1,0 +1,5 @@
+course_id,course_name,department,credit_hours
+C101,Programming Fundamentals,Computing,15
+C102,Database Systems,Computing,15
+C103,Data Engineering,Data Science,15
+C104,Emerging Technologies,Computing,15

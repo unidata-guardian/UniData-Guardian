@@ -1,0 +1,255 @@
+# UNIDATA GUARDIAN
+## Practical Evidence Log
+
+**Module:** SWE6304 – Emerging Technologies  
+**Assessment:** Final Portfolio  
+**Programme:** UGMI – BSc (Hons) Computing Top-up, Level 6  
+**Project:** UniData Guardian – University Academic Data Quality and Migration Readiness System
+
+---
+
+## 1. Purpose of Evidence
+
+This evidence log records the practical development, execution and testing of the UniData Guardian prototype.
+
+The evidence demonstrates the implemented system components, generated outputs, database verification, migration-readiness assessment, data risk analysis and automated testing results.
+
+All evidence relates to the working prototype developed using synthetic university academic datasets.
+
+## 2. Evidence Register
+
+### Evidence 01 – Project Folder Structure
+
+**Description:** Screenshot showing the main UniData Guardian project directory and its folder structure.
+
+**Evidence location:** `evidence`
+
+**Status:** Captured.
+
+### Evidence 02 – Data Profiling
+
+**Description:** Terminal output demonstrating successful loading and profiling of student, course and enrolment datasets.
+
+**Command:**
+
+`py src\data_profiling.py`
+
+**Expected evidence:** Dataset record counts, column information, missing values and duplicate key statistics.
+
+**Status:** To capture.
+
+### Evidence 03 – Data Quality Validation
+
+**Description:** Terminal output demonstrating the identification of data-quality issues across the three datasets.
+
+**Command:**
+
+`py src\data_quality.py`
+
+**Verified result:**
+- Total records examined: 19
+- Total data-quality issue entries: 9
+- Student-related issue entries: 5
+- Course-related issue entries: 0
+- Enrolment-related issue entries: 4
+
+**Status:** To capture.
+
+### Evidence 04 – Remediation Recommendations
+
+**Description:** Terminal output showing the classification and prioritisation of identified issues.
+
+**Command:**
+
+`py src\remediation_report.py`
+
+**Verified result:**
+- Total issues: 9
+- High priority: 7
+- Medium priority: 2
+- Review priority: 0
+
+**Status:** To capture.
+
+### Evidence 05 – SQLite Database Loading
+
+**Description:** Evidence showing successful loading of the original CSV records into the SQLite staging database.
+
+**Command:**
+
+`py src\database_loader.py`
+
+**Verified record counts:**
+- Students: 7
+- Courses: 4
+- Enrolments: 8
+- Total staging records: 19
+
+All original source records are loaded, including records containing identified quality issues.
+
+**Status:** To capture.
+
+### Evidence 06 – Database Verification
+
+**Description:** Evidence demonstrating that the expected staging tables exist and their record counts have been verified.
+
+**Command:**
+
+`py src\verify_database.py`
+
+**Expected evidence:**
+- `staging_students` table verified.
+- `staging_courses` table verified.
+- `staging_enrolments` table verified.
+- Expected record counts confirmed.
+
+**Status:** To capture.
+
+### Evidence 07 – Migration Readiness Assessment
+
+**Description:** Generated report demonstrating the system's assessment of whether the datasets are ready for potential migration.
+
+**Command:**
+
+`py src\migration_readiness.py`
+
+**Verified result:** NOT READY because nine data-quality issue entries were identified.
+
+**Status:** To capture.
+
+### Evidence 08 – Data Quality Dashboard
+
+**Description:** Terminal dashboard showing overall dataset statistics, issue priorities and migration readiness.
+
+**Command:**
+
+`py src\data_quality_dashboard.py`
+
+**Expected evidence:**
+- Total source records: 19
+- Total quality issue entries: 9
+- High-priority issues: 7
+- Medium-priority issues: 2
+- Dataset-wise issue statistics
+- Migration status: NOT READY
+
+**Status:** To capture.
+
+### Evidence 09 – Complete Pipeline Execution
+
+**Description:** Evidence demonstrating execution of all eight system components through the main pipeline.
+
+**Command:**
+
+`py src\run_pipeline.py`
+
+**Pipeline components:**
+1. Data profiling.
+2. Data quality validation.
+3. Remediation recommendations.
+4. SQLite database loading.
+5. Database verification.
+6. Migration readiness assessment.
+7. Data quality dashboard.
+8. Data risk analysis.
+
+**Verified result:** The complete pipeline passed its automated pipeline test, including successful execution of the dashboard and risk analysis components.
+
+**Status:** To capture.
+
+### Evidence 10 – Automated Software Testing
+
+**Description:** Automated unit testing demonstrating the functionality of the implemented system components.
+
+**Command:**
+
+`py -m unittest discover -s tests -v`
+
+**Latest verified result:**
+- Total automated tests: 43
+- Passed: 43
+- Failed: 0
+- Result: OK
+
+**Test coverage includes:**
+- Data profiling.
+- Data-quality validation.
+- Database loading.
+- Database verification.
+- Migration-readiness assessment.
+- Remediation recommendations.
+- Data-quality dashboard.
+- Data risk analysis.
+- Complete pipeline execution.
+
+**Status:** To capture.
+
+### Evidence 11 – Data Risk Analysis
+
+**Description:** Generated risk analysis report demonstrating the assessment of data-quality issue rates, priority distribution and dataset-wise risk.
+
+**Command:**
+
+`py src\data_risk_analysis.py`
+
+**Verified results:**
+- Total source records: 19
+- Total issue entries: 9
+- Issue-row rate: 47.37%
+- High-priority share: 77.78%
+- High-priority issues: 7
+- Medium-priority issues: 2
+- Overall risk classification: HIGH
+
+**Dataset-wise issue-row rates:**
+- Students: 71.43%
+- Courses: 0.00%
+- Enrolments: 50.00%
+
+The issue-row rate represents issue entries relative to source records. It does not represent the percentage of unique affected records because one record may contain multiple issue entries.
+
+The HIGH risk classification is based on the predefined risk rules implemented in the prototype.
+
+**Output file:**
+
+`reports\data_risk_analysis.txt`
+
+**Status:** To capture.
+
+## 3. Supporting Project Documents
+
+The following documentation supports the prototype:
+
+1. `USER_GUIDE.txt` – Instructions for using the system.
+2. `SYSTEM_ARCHITECTURE.md` – System architecture and workflow documentation.
+3. `evidence\EVIDENCE_LOG.txt` – Practical evidence register.
+
+The generated reports are stored in the `reports` folder.
+
+## 4. Evidence Management Notes
+
+- Evidence should be captured from the actual execution of the prototype.
+- Screenshots should clearly show the relevant command and its output.
+- Generated reports should be retained in the project's reports folder.
+- Evidence should not be edited in a way that changes or misrepresents the original results.
+- Synthetic datasets are used instead of confidential university records.
+- The prototype assesses migration readiness but does not perform an actual migration.
+- The prototype generates remediation recommendations but does not automatically repair source records.
+- Screenshots should be saved in the project's evidence folder using clear and consistent filenames.
+- Evidence statuses should only be changed to Captured after the corresponding screenshots have been saved.
+
+## 5. Overall Implementation Status
+
+The current prototype contains eight integrated processing and reporting components.
+
+The latest recorded automated test execution completed successfully with 43 passing tests and no failures.
+
+The system identified nine data-quality issue entries across 19 synthetic source records and generated remediation recommendations, a migration-readiness assessment, a data-quality dashboard and a data risk analysis report.
+
+The migration-readiness result is NOT READY because unresolved data-quality issues remain. The overall risk classification is HIGH under the implemented risk rules.
+
+This evidence register supports the practical evaluation of the prototype in the final portfolio.
+
+==============================================================
+END OF EVIDENCE LOG
+==============================================================

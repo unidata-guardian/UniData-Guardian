@@ -1,0 +1,8 @@
+student_id,full_name,email,department,cgpa
+S1001,Ayesha Khan,ayesha.khan@example.edu,Computing,3.45
+S1002,Ali Raza,ali.raza@example.edu,Computing,3.10
+S1002,Ali Raza,ali.raza2@example.edu,Computing,3.10
+S1003,Hamza Ahmed,,Computing,3.72
+S1004,Sara Malik,sara.malik.example.edu,Data Science,3.88
+S1005,Usman Tariq,usman.tariq@example.edu,Computing,2.95
+S1006,Mariam Noor,mariam.noor@example.edu,Data Science,4.20

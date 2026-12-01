@@ -1,0 +1,10 @@
+dataset,record_id,issue,priority,responsible_team,recommended_action
+students,S1002,Duplicate student ID,High,Student Records Team,Review duplicate student records and confirm the correct unique student ID with the authorised data owner.
+students,S1002,Duplicate student ID,High,Student Records Team,Review duplicate student records and confirm the correct unique student ID with the authorised data owner.
+students,S1003,Missing email,Medium,Student Records Team,Obtain and verify the student's email address from an authorised source.
+students,S1004,Invalid email format,Medium,Student Records Team,Verify the email address and correct its format using an authorised source.
+students,S1006,CGPA outside valid 0.00 to 4.00 range,High,Academic Records Team,Check the source record and confirm the valid CGPA before any authorised correction.
+enrolments,E001,Duplicate student-course enrolment,High,Enrolment Management Team,Review duplicate enrolment records and confirm which record should remain.
+enrolments,E006,Duplicate student-course enrolment,High,Enrolment Management Team,Review duplicate enrolment records and confirm which record should remain.
+enrolments,E007,Student ID not found,High,Student Records Team,Verify the student ID against the authoritative student dataset.
+enrolments,E008,Course ID not found,High,Course Administration Team,Verify the course ID against the authoritative course dataset.

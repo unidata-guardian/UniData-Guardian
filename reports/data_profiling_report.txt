@@ -1,0 +1,20 @@
+UNIDATA GUARDIAN - DATA PROFILING REPORT
+=======================================
+
+Dataset: students.csv
+Records: 7
+Columns: 5
+Missing values: 1
+Duplicate key values: 1
+
+Dataset: courses.csv
+Records: 4
+Columns: 4
+Missing values: 0
+Duplicate key values: 0
+
+Dataset: enrolments.csv
+Records: 8
+Columns: 5
+Missing values: 0
+Duplicate key values: 0
