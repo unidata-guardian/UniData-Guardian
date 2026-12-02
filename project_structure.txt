@@ -1,0 +1,115 @@
+Folder PATH listing for volume MUIZZ USB
+Volume serial number is B69D-9C26
+D:.
+|   unidata_guardian.db
+|   app.py
+|   requirements.txt
+|   .gitignore
+|   cd
+|   py
+|   UniData_Guardian_Existing_Source.zip
+|   app_before_reports_exports.py
+|   app_after_custom_validation.py
+|   app_before_data_lineage.py
+|   integrate_data_lineage.py
+|   app_before_data_lineage_20261202_215924.py
+|   project_structure.txt
+|   USER_GUIDE.txt
+|   SYSTEM_ARCHITECTURE.md
+|   
++---data
+|       students.csv
+|       courses.csv
+|       enrolments.csv
+|       
++---reports
+|       data_quality_report.csv
+|       migration_readiness_report.txt
+|       data_profiling_report.txt
+|       remediation_report.csv
+|       data_quality_dashboard.txt
+|       data_risk_analysis.txt
+|       
++---src
+|   |   data_quality.py
+|   |   database_loader.py
+|   |   migration_readiness.py
+|   |   run_pipeline.py
+|   |   data_profiling.py
+|   |   remediation_report.py
+|   |   verify_database.py
+|   |   data_quality_dashboard.py
+|   |   data_risk_analysis.py
+|   |   custom_validation.py
+|   |   data_lineage.py
+|   |   data_lineage_before_connection_fix.py
+|   |   
+|   \---__pycache__
+|           data_quality_dashboard.cpython-313.pyc
+|           data_risk_analysis.cpython-313.pyc
+|           custom_validation.cpython-313.pyc
+|           data_lineage.cpython-313.pyc
+|           
++---tests
+|   |   test_data_quality.py
+|   |   test_database_loader.py
+|   |   test_migration_readiness.py
+|   |   test_pipeline.py
+|   |   test_data_profiling.py
+|   |   test_remediation_report.py
+|   |   test_database_verification.py
+|   |   test_data_quality_dashboard.py
+|   |   test_data_risk_analysis.py
+|   |   test_data_lineage.py
+|   |   
+|   \---__pycache__
+|           test_data_quality.cpython-313.pyc
+|           test_data_risk_analysis.cpython-313.pyc
+|           test_database_loader.cpython-313.pyc
+|           test_pipeline.cpython-313.pyc
+|           test_migration_readiness.cpython-313.pyc
+|           test_data_lineage.cpython-313.pyc
+|           test_data_profiling.cpython-313.pyc
+|           test_remediation_report.cpython-313.pyc
+|           test_database_verification.cpython-313.pyc
+|           test_data_quality_dashboard.cpython-313.pyc
+|           
++---__pycache__
+|       app.cpython-313.pyc
+|       
++---backup_v1
+|       app.py
+|       
++---backup_before_redesign
+|       app_before_redesign.py
+|       app_before_dark_theme.py
+|       app_before_dual_theme.py
+|       app_before_premium.py
+|       app_before_final_premium.py
+|       app_before_chart_fix.py
+|       app_before_label_fix.py
+|       app_before_theme_fix.py
+|       app_before_final_theme_fix.py
+|       app_before_final_fix.py
+|       app_before_final_complete.py
+|       
++---screenshots
++---backup_final_theme
+|       app_before_theme_switch.py
+|       
++---backup_charcoal_purple
+|       app_before_redesign.py
+|       
++---udg_lineage_package
+|   |   integrate_data_lineage.py
+|   |   README.txt
+|   |   
+|   +---tests
+|   |       test_data_lineage.py
+|   |       
+|   \---src
+|           data_lineage.py
+|           
+\---evidence
+        EVIDENCE_LOG.txt
+        
