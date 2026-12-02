@@ -5,3 +5,26 @@ __pycache__/
 venv/
 .env
 .streamlit/secrets.toml
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup folders and backup files
+backup_*/
+*_before_*.py
+*_before_fix.py
+app_before*.py
+
+# Update packages and archives
+*.zip
+
+# Temporary files
+/cd
+/py
+udg_lineage_package/
+
+# Generated Python cache
+.pytest_cache/
+.mypy_cache/
